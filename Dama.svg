@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="-170 0 980 980">
+  <g stroke="#111" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+    <!-- Cuerpo -->
+    <path d="M270,378 C275,480 230,570 188,668 H452 C410,570 365,480 370,378 Z"/>
+    <path fill="none" stroke-width="5" d="M300,420 C300,500 278,570 252,630 M340,420 C340,500 362,570 388,630"/>
+
+    <!-- Anillos bajo la corona -->
+    <path d="M222,348 H418 Q432,364 418,380 H222 Q208,364 222,348 Z"/>
+    <path d="M240,318 H400 Q410,333 400,348 H240 Q230,333 240,318 Z"/>
+
+    <!-- Corona -->
+    <path d="M185,165 L218,230 L252,165 L286,230 L320,165 L354,230 L388,165 L421,230 L455,165 L400,318 H240 Z"/>
+    <path fill="none" stroke-width="5" d="M282,250 L290,310 M320,245 V310 M358,250 L350,310"/>
+
+    <!-- Bolitas de la corona y esfera superior -->
+    <circle cx="185" cy="148" r="15"/>
+    <circle cx="252" cy="148" r="15"/>
+    <circle cx="388" cy="148" r="15"/>
+    <circle cx="455" cy="148" r="15"/>
+    <circle cx="320" cy="115" r="34"/>
+
+    <!-- Base -->
+    <path d="M182,668 H468 L478,690 L470,708 H178 L170,690 Z"/>
+    <path fill="none" stroke-width="5" d="M198,690 H452"/>
+    <path d="M136,712 C120,712 112,735 120,752 C128,768 140,772 152,772 H498 C515,772 526,760 522,740 C518,718 505,712 495,712 Z"/>
+    <path fill="none" stroke-width="5" d="M150,746 H490"/>
+    <path d="M152,772 C142,810 102,830 90,852 C80,872 88,893 106,893 H545 C560,893 562,872 550,850 C535,825 508,810 498,772 Z"/>
+    <path fill="none" stroke-width="5" d="M160,800 C150,830 138,852 130,874 M188,800 C180,828 172,850 168,872 M485,800 C492,828 506,850 516,872 M458,800 C464,828 474,850 480,872"/>
+  </g>
+</svg>

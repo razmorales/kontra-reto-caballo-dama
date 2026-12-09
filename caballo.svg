@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="-170 0 980 980">
+  <g stroke="#111" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Melena -->
+    <path d="M380.0,140.0 L408.8,152.5 L435.1,169.9 L458.5,191.9 L478.7,218.0 L495.4,248.0 L508.1,281.5 L516.7,318.2 L520.8,357.8 L520.0,400.0 L520.0,400.0 L516.9,432.9 L513.3,465.0 L509.7,496.1 L506.7,526.1 L504.7,554.8 L504.3,582.2 L506.0,608.1 L510.4,632.4 L518.0,655.0 L462.0,665.0 L455.7,636.5 L451.4,607.4 L448.7,577.8 L447.3,547.4 L446.9,516.1 L447.3,483.9 L448.2,450.5 L449.2,415.9 L450.0,380.0 L450.0,380.0 L449.8,350.1 L447.7,320.4 L443.9,291.4 L438.1,263.3 L430.4,236.5 L420.8,211.3 L409.2,187.9 L395.6,166.7 L380.0,148.0 Z" fill="#111"/>
+    <path d="M398.9,163.2 L406.2,155.4" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M415.7,183.4 L429.9,173.5" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M430.2,206.4 L451.0,195.7" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M442.5,231.9 L469.1,221.7" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M452.4,259.5 L483.9,251.0" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M459.9,288.9 L495.3,283.5" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M465.0,319.9 L502.9,318.7" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M467.5,352.0 L506.6,356.3" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M467.5,385.0 L506.0,396.0" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M466.1,420.2 L503.4,429.5" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M464.5,454.2 L500.3,462.1" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M462.9,486.9 L497.2,493.7" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M461.9,518.6 L494.7,524.1" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M461.6,549.2 L493.2,553.3" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M462.6,578.9 L493.2,581.3" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M465.0,607.6 L495.1,608.0" stroke="#fff" stroke-width="5" fill="none"/>
+    <path d="M469.4,635.5 L499.5,633.2" stroke="#fff" stroke-width="5" fill="none"/>
+
+    <!-- Cabeza y cuello -->
+    <path fill="#fff" d="M82,305 C80,280 100,268 130,248 C165,225 210,200 245,165 L322,150 L348,82 L380,148 C430,200 452,290 450,380 C448,490 440,580 462,665 L255,665 L222,598 L162,588 C158,545 190,500 215,455 C240,410 275,385 268,365 C245,340 205,335 180,335 C170,365 150,382 125,372 C98,360 83,335 82,305 Z"/>
+
+    <!-- Flequillo -->
+    <path fill="#111" d="M240,128 L250,162 L322,152 L318,112 Z"/>
+    <path stroke="#fff" stroke-width="4" fill="none" d="M262,135 L266,158 M282,130 L286,156 M302,126 L306,152"/>
+
+    <!-- Oreja interior -->
+    <path fill="none" stroke-width="6" d="M335,150 L349,105 L362,148"/>
+
+    <!-- Ojo, nariz y boca -->
+    <path fill="none" stroke-width="8" d="M225,222 Q252,196 282,214"/>
+    <circle cx="252" cy="214" r="9" fill="#111" stroke="none"/>
+    <circle cx="105" cy="298" r="10" fill="#111" stroke="none"/>
+    <path fill="none" stroke-width="7" d="M180,335 L232,312 M232,312 C250,322 262,340 268,365"/>
+
+    <!-- Mejilla y cuello -->
+    <path fill="none" stroke-width="6" d="M236,318 C300,320 345,285 356,238"/>
+    <path fill="none" stroke-width="6" d="M262,340 C318,330 350,300 358,262"/>
+    <path fill="none" stroke-width="5" d="M300,400 C262,470 225,535 205,585"/>
+    <path fill="none" stroke-width="5" d="M365,420 C345,500 335,580 350,645"/>
+    <path fill="none" stroke-width="5" d="M412,300 C440,400 424,520 426,650"/>
+
+    <!-- Pecho -->
+    <path fill="#fff" stroke-width="8" d="M162,588 L222,598 L255,665 L186,665 Z"/>
+    <path fill="none" stroke-width="4" d="M185,610 L215,645 M205,606 L232,640"/>
+
+    <!-- Base -->
+    <path fill="#fff" d="M182,668 H468 L478,690 L470,708 H178 L170,690 Z"/>
+    <path fill="none" stroke-width="5" d="M198,690 H452"/>
+    <path fill="#fff" d="M136,712 C120,712 112,735 120,752 C128,768 140,772 152,772 H498 C515,772 526,760 522,740 C518,718 505,712 495,712 Z"/>
+    <path fill="none" stroke-width="5" d="M150,746 H490"/>
+    <path fill="#fff" d="M152,772 C142,810 102,830 90,852 C80,872 88,893 106,893 H545 C560,893 562,872 550,850 C535,825 508,810 498,772 Z"/>
+    <path fill="none" stroke-width="5" d="M160,800 C150,830 138,852 130,874 M188,800 C180,828 172,850 168,872 M485,800 C492,828 506,850 516,872 M458,800 C464,828 474,850 480,872"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El reto del caballo y la dama</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-container">
+      <h1>El reto del caballo y la dama</h1>
+
+      <div id="hud">
+        <span id="pieza">Pieza: Caballo</span>
+        <span id="nivel">Nivel: 1</span>
+        <span id="estrellas">Estrellas: 0/1</span>
+        <span id="movimientos">Movimientos: 0</span>
+      </div>
+
+      <p id="objetivo"></p>
+
+<!-- 5 columnas x 5 filas de 100px = 500px -->
+      <canvas id="gameCanvas" width="500" height="500"></canvas>
+
+      <p id="mensaje"></p>
+
+      <div class="botones">
+        <button id="btnReiniciar">Reiniciar</button>
+        <button id="btnAyuda">Cómo jugar</button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/kontra@10.0.2/kontra.min.js"></script>
+    <script src="game02.js"></script>
+  </body>
+</html>

@@ -71,3 +71,28 @@ button {
 button:hover {
   background-color: #14b8a6;
 }
+
+#mensaje {
+  max-width: 500px;
+  text-align: center;
+}
+
+#ayuda {
+  max-width: 500px;
+  background-color: #262626;
+  border: 2px solid #0f766e;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#ayuda h2 {
+  font-size: 18px;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+#ayuda ul {
+  padding-left: 18px;
+}

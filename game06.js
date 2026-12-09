@@ -23,15 +23,15 @@ const ayudaElemento = document.getElementById("ayuda");
 // NUEVO: nombres y casillas de salida de cada pieza
 const NOMBRES = { caballo: "Caballo", dama: "Dama" };
 const INICIOS = {
-  caballo: { fila: 4, columna: 0 }, // esquina inferior izquierda
-  dama: { fila: 4, columna: 4 }, // esquina inferior derecha
+  caballo: { fila: 4, columna: 0 },
+  dama: { fila: 4, columna: 4 },
 };
 
 // CAMBIADO: cada nivel dice qué piezas hay, dónde están las estrellas
 // (índices de 0 a 4) y si hay un máximo de movimientos (limite).
-// El mínimo (minimo) lo calcula el programa más abajo.
+
 const niveles = [
-  // Niveles 1 a 3: solo el caballo
+  // Niveles 1 a 3:solo el caballo
   { piezas: ["caballo"], limite: null, estrellas: [{ fila: 2, columna: 1 }] },
   {
     piezas: ["caballo"],
@@ -52,7 +52,7 @@ const niveles = [
     ],
   },
 
-  // Niveles 4 a 6: el caballo y la dama en el mismo tablero
+  // Niveles 4 a 6:el caballo y la dama
   {
     piezas: ["caballo", "dama"],
     limite: null,
@@ -84,14 +84,14 @@ const niveles = [
 ];
 
 // ---------- Estado del juego ----------
-let piezas; // CAMBIADO: las piezas del nivel: { tipo, fila, columna }
-let piezaSeleccionada; // CAMBIADO: posición de la pieza elegida en la lista, o null
+let piezas; //las piezas del nivel: { tipo, fila, columna }
+let piezaSeleccionada; //posición de la pieza elegida en la lista, o null
 let estrellas; // las estrellas que todavía no se recogen
 let totalEstrellas;
 let movimientos;
 let nivelActual;
-let nivelTerminado; // CAMBIADO: true si ganaste o te quedaste sin movimientos
-let sprites; // NUEVO: un sprite por tipo de pieza
+let nivelTerminado; //true si ganaste o te quedaste sin movimientos
+let sprites; // un sprite por tipo de pieza
 
 // ---------- Reglas de movimiento ----------
 
@@ -100,6 +100,7 @@ function mismaCasilla(a, b) {
 }
 
 function enTablero(casilla) {
+  //comprueba si la posición está debtto de los límites válidos.
   return (
     casilla.fila >= 0 &&
     casilla.fila < FILAS &&
@@ -130,7 +131,7 @@ function saltoCaballoValido(origen, destino) {
   );
 }
 
-// NUEVO: la dama va en la misma fila, la misma columna o en diagonal
+// la dama va en la misma fila, la misma columna o en diagonal
 function lineaDamaValida(origen, destino) {
   const diferenciaFila = Math.abs(destino.fila - origen.fila);
   const diferenciaColumna = Math.abs(destino.columna - origen.columna);
@@ -142,7 +143,7 @@ function lineaDamaValida(origen, destino) {
   );
 }
 
-// NUEVO: ¿hay alguna pieza en las casillas de en medio? (la dama no salta)
+//¿hay alguna pieza en las casillas de en medio?
 function caminoLibre(lista, indice, destino) {
   const origen = lista[indice];
   const pasoFila = Math.sign(destino.fila - origen.fila);
@@ -161,7 +162,7 @@ function caminoLibre(lista, indice, destino) {
   return true;
 }
 
-// CAMBIADO: decide si la pieza número "indice" puede ir al destino
+// decide si la pieza número "indice" puede ir al destino
 function movimientoValido(lista, indice, destino) {
   const pieza = lista[indice];
 
@@ -180,9 +181,9 @@ function movimientoValido(lista, indice, destino) {
   return false;
 }
 
-// ---------- Cálculo del mínimo de movimientos ----------
+// Cálculo del mínimo de movimientos
 
-// NUEVO: crea las piezas de un nivel en sus casillas de salida
+// crea las piezas de un nivel en sus casillas de salida
 function crearPiezas(nivel) {
   return nivel.piezas.map(function (tipo) {
     return {
@@ -193,7 +194,7 @@ function crearPiezas(nivel) {
   });
 }
 
-// NUEVO: un texto que identifica una situación del tablero (para no repetirla)
+// un texto que identifica una situación del tablero (para no repetirla)
 function clave(estado) {
   const posiciones = estado.piezas.map(function (p) {
     return p.fila + "," + p.columna;
@@ -201,7 +202,7 @@ function clave(estado) {
   return posiciones.join("|") + "|" + estado.recogidas;
 }
 
-// NUEVO: búsqueda en anchura. Prueba todos los movimientos posibles, primero
+// búsqueda en anchura. Prueba todos los movimientos posibles, primero
 // los de 1 paso, luego los de 2, y así. El primero que recoge todas las
 // estrellas es el mínimo. "recogidas" usa un bit por estrella:
 // 001 = la primera, 010 = la segunda, 100 = la tercera.
@@ -257,7 +258,7 @@ function calcularMinimo(nivel) {
   return null; // no se puede resolver
 }
 
-// ---------- Dibujo ----------
+// Dibujo
 
 function dibujarTablero() {
   for (let fila = 0; fila < FILAS; fila++) {
@@ -276,7 +277,7 @@ function dibujarTablero() {
 }
 
 function dibujarEstrellas() {
-  if (!imagenEstrella.complete) return; // todavía no carga la imagen
+  if (!imagenEstrella.complete) return;
 
   for (let i = 0; i < estrellas.length; i++) {
     const estrella = estrellas[i];
@@ -290,7 +291,6 @@ function dibujarEstrellas() {
   }
 }
 
-// Pinta una capa amarilla transparente sobre una casilla
 function resaltarCasilla(casilla) {
   context.fillStyle = "rgba(250, 204, 21, 0.55)";
   context.fillRect(
@@ -301,7 +301,7 @@ function resaltarCasilla(casilla) {
   );
 }
 
-// NUEVO: dibuja cada pieza con el sprite de su tipo, en la casilla del estado
+// dibuja cada pieza con el sprite de su tipo, en la casilla del estado
 function dibujarPiezas() {
   for (let i = 0; i < piezas.length; i++) {
     const pieza = piezas[i];
@@ -313,9 +313,9 @@ function dibujarPiezas() {
   }
 }
 
-// ---------- Pantalla (barra de datos y mensajes) ----------
+// Pantalla (barra de datos y mensajes)
 
-// NUEVO: lo que dice la línea de objetivo de cada nivel
+// lo que dice la línea de objetivo de cada nivel
 function textoObjetivo(nivel) {
   if (nivel.limite !== null) {
     return `Completa el nivel en un máximo de ${nivel.limite} movimientos.`;
@@ -326,7 +326,7 @@ function textoObjetivo(nivel) {
   return "Sin límite de movimientos.";
 }
 
-// CAMBIADO: escribe en la barra de datos los valores actuales
+// escribe en la barra de datos los valores actuales
 function actualizarHud() {
   const nivel = niveles[nivelActual];
   const recogidas = totalEstrellas - estrellas.length;
@@ -346,7 +346,7 @@ function actualizarHud() {
   objetivoElemento.textContent = textoObjetivo(nivel);
 }
 
-// NUEVO: el mensaje que sale al recoger la última estrella
+// el mensaje que sale al recoger la última estrella
 function textoVictoria(nivel) {
   const palabra = movimientos === 1 ? "movimiento" : "movimientos";
   let texto = `¡Nivel completado en ${movimientos} ${palabra}!`;
@@ -365,16 +365,15 @@ function textoVictoria(nivel) {
   return texto;
 }
 
-// ---------- Lógica del juego ----------
-
-// NUEVO: si hay una estrella en la casilla, la quita de la lista
+//  Lógica del juego
+// si hay una estrella en la casilla, la quita de la lista
 function recogerEstrella(casilla) {
   estrellas = estrellas.filter(function (estrella) {
     return !mismaCasilla(estrella, casilla);
   });
 }
 
-// NUEVO: ¿ya ganó o ya perdió?
+// ¿ya ganó o ya perdió?
 function revisarFinDeNivel() {
   const nivel = niveles[nivelActual];
 
@@ -395,7 +394,7 @@ function revisarFinDeNivel() {
   }
 }
 
-// CAMBIADO: mueve la pieza elegida, cuenta el movimiento y recoge estrellas
+// mueve la pieza elegida, cuenta el movimiento y recoge estrellas
 function moverPieza(indice, destino) {
   piezas[indice].fila = destino.fila;
   piezas[indice].columna = destino.columna;
@@ -406,7 +405,7 @@ function moverPieza(indice, destino) {
   actualizarHud();
 }
 
-// CAMBIADO: deja el nivel como al principio (sirve para empezar, reiniciar y avanzar)
+// deja el nivel como al principio (sirve para empezar, reiniciar y avanzar)
 function cargarNivel(indice) {
   const nivel = niveles[indice];
 
@@ -423,7 +422,7 @@ function cargarNivel(indice) {
   actualizarHud();
 }
 
-// ---------- Eventos ----------
+// Eventos
 
 // Mensajes que dependen del tipo de pieza
 const TEXTO_SELECCION = {
@@ -435,7 +434,7 @@ const TEXTO_INVALIDO = {
   dama: "Movimiento inválido: la dama va en línea recta o en diagonal y no puede saltar piezas.",
 };
 
-// CAMBIADO: el clic elige una pieza o intenta mover la que ya está elegida
+// el clic elige una pieza o intenta mover la que ya está elegida
 onPointer("down", function (evento) {
   if (!sprites) return; // las imágenes todavía no han cargado
   if (nivelTerminado) return; // el nivel ya terminó
@@ -488,19 +487,19 @@ botonReiniciar.addEventListener("click", function () {
   cargarNivel(nivelActual);
 });
 
-// NUEVO: pasa al siguiente nivel (después del último vuelve al primero)
+// pasa al siguiente nivel (después del último vuelve al primero)
 botonSiguiente.addEventListener("click", function () {
   cargarNivel((nivelActual + 1) % niveles.length);
 });
 
-// NUEVO: muestra u oculta la explicación de cómo jugar
+// muestra u oculta la explicación de cómo jugar
 botonAyuda.addEventListener("click", function () {
   ayudaElemento.hidden = !ayudaElemento.hidden;
 });
 
-// ---------- Arranque ----------
+// Arranque
 
-// NUEVO: calcula el mínimo de cada nivel antes de empezar
+//calcula el mínimo de cada nivel antes de empezar
 niveles.forEach(function (nivel) {
   nivel.minimo = calcularMinimo(nivel);
 });
@@ -514,7 +513,7 @@ const imagenCaballo = new Image();
 const imagenDama = new Image();
 let imagenesPendientes = 2;
 
-// NUEVO: el juego arranca cuando ya cargaron las dos imágenes de las piezas
+// el juego arranca cuando ya cargaron las dos imágenes de las piezas
 function imagenCargada() {
   imagenesPendientes--;
   if (imagenesPendientes === 0) {
